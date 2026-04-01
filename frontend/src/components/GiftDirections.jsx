@@ -16,7 +16,7 @@ function GiftDirections({ theme, toggleTheme, onNewChat }) {
   useEffect(() => {
     const fetchDirections = async () => {
       try {
-        const response = await fetch('https://gift-exe.onrender.com/api/generate-directions', {
+        const response = await fetch('http://localhost:5000/api/generate-directions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ sessionId }) // Signals hydrated by backend
@@ -43,7 +43,7 @@ function GiftDirections({ theme, toggleTheme, onNewChat }) {
 
   const handleFeedback = async (directionId, action) => {
     try {
-      await fetch('https://gift-exe.onrender.com/api/feedback', {
+      await fetch('http://localhost:5000/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ directionId, action })

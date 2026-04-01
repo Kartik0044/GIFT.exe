@@ -48,7 +48,7 @@ function AppWrapper() {
     if (!userId) return
     
     try {
-      const response = await fetch('https://gift-exe.onrender.com/api/sessions', {
+      const response = await fetch('http://localhost:5000/api/sessions', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

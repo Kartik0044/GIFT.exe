@@ -23,7 +23,7 @@ function Curation({ onBack, theme, toggleTheme, onNewChat }) {
       if (!sessionId) return
       setLoading(true)
       try {
-        const response = await fetch(`https://gift-exe.onrender.com/api/sessions/${sessionId}`)
+        const response = await fetch(`http://localhost:5000/api/sessions/${sessionId}`)
         const data = await response.json()
         
         if (data.name) {
@@ -63,7 +63,7 @@ function Curation({ onBack, theme, toggleTheme, onNewChat }) {
   const handleRename = async () => {
     if (!tempName.trim()) return
     try {
-      await fetch(`https://gift-exe.onrender.com/api/sessions/${sessionId}`, {
+      await fetch(`http://localhost:5000/api/sessions/${sessionId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: tempName })
@@ -90,7 +90,7 @@ function Curation({ onBack, theme, toggleTheme, onNewChat }) {
     setLoading(true)
 
     try {
-      const response = await fetch('https://gift-exe.onrender.com/api/messages', {
+      const response = await fetch('http://localhost:5000/api/messages', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sessionId, content: inputText })
