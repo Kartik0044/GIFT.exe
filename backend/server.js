@@ -378,4 +378,8 @@ app.post('/api/feedback', async (req, res) => {
 // Health check
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
+app.get("/", (req, res) => {
+  res.send("Backend is running 🚀");
+});
+
 app.listen(PORT, () => console.log(`[Meaning Engine] Live on port ${PORT}`));
