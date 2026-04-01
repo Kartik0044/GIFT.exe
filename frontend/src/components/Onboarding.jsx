@@ -73,7 +73,7 @@ function Onboarding({ userId, userEmail, onStartSession, onCreateSession, onLogo
   useEffect(() => {
     const fetchHistory = async () => {
       try {
-        const response = await fetch(`http://localhost:5000/api/sessions?userId=${userId}`)
+        const response = await fetch(`https://gift-exe.onrender.com/api/sessions?userId=${userId}`)
         const data = await response.json()
         setSessions(Array.isArray(data) ? data : [])
       } catch (error) {
@@ -105,7 +105,7 @@ function Onboarding({ userId, userEmail, onStartSession, onCreateSession, onLogo
     if (!editValue.trim()) return handleCancelEdit(e)
 
     try {
-      const response = await fetch(`http://localhost:5000/api/sessions/${sessionId}`, {
+      const response = await fetch(`https://gift-exe.onrender.com/api/sessions/${sessionId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: editValue.trim() })
@@ -133,7 +133,7 @@ function Onboarding({ userId, userEmail, onStartSession, onCreateSession, onLogo
     if (!deleteConfirmId) return
 
     try {
-      const response = await fetch(`http://localhost:5000/api/sessions/${deleteConfirmId}`, {
+      const response = await fetch(`https://gift-exe.onrender.com/api/sessions/${deleteConfirmId}`, {
         method: 'DELETE'
       })
       

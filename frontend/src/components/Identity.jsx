@@ -15,7 +15,7 @@ function Identity({ onIdentified }) {
     setError('')
 
     try {
-      const response = await fetch('http://localhost:5000/api/auth/identify', {
+      const response = await fetch('https://gift-exe.onrender.com/api/auth/identify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })
